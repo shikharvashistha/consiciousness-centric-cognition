@@ -201,16 +201,16 @@ class AGICoreOrchestrator:
             
             # Process through neural substrate
             neural_result = await self.neural_substrate.process_input(input_data)
-            
-            # Store neural state
-            cycle_state.neural_state = neural_result
-            
+
+            # Store neural state as dict for downstream consumption
+            cycle_state.neural_state = neural_result.to_dict() if hasattr(neural_result, 'to_dict') else neural_result
+
             # Mark step as successful
             step_result.success = True
             step_result.result_data = {
-                'neural_activity_shape': neural_result['neural_activity'].shape,
-                'energy_level': neural_result.get('energy_level', 1.0),
-                'processing_load': neural_result.get('processing_load', 0.0)
+                'processing_load': getattr(neural_result, 'processing_load', 0.0),
+                'energy_consumption': getattr(neural_result, 'energy_consumption', 1.0),
+                'information_content': getattr(neural_result, 'information_content', 0.0)
             }
             
             self.logger.debug("PERCEIVE step completed successfully")
@@ -286,15 +286,16 @@ class AGICoreOrchestrator:
             self.logger.debug("Executing DECIDE step")
             
             # Part A: Retrieve relevant memories
-            memory_query = {
-                'keywords': cycle_state.goal.split(),
-                'context_filter': cycle_state.user_context.get('task_type', ''),
-                'max_results': 10,
-                'memory_types': ['episodic', 'semantic', 'procedural']
-            }
-            
-            retrieved_memories = await self.perfect_recall.retrieve_relevant_memories(memory_query)
-            cycle_state.retrieved_memories = retrieved_memories
+            retrieved_memories = await self.perfect_recall.recall_memories(
+                query=cycle_state.goal,
+                content_types=['episodic', 'semantic', 'procedural'],
+                limit=10
+            )
+            cycle_state.retrieved_memories = [
+                {'content': r.content, 'similarity': r.similarity_score, 'type': r.content_type}
+                if hasattr(r, 'content') else r
+                for r in retrieved_memories
+            ]
             
             # Part B: Generate creative idea
             if self.creative_engine:
@@ -306,18 +307,18 @@ class AGICoreOrchestrator:
                 }
                 
                 creative_result = await self.creative_engine.generate_creative_idea(creative_context)
-                
-                # Create CreativeIdea object
+
+                # Map engine's CreativeIdea dataclass to orchestrator's CreativeIdea schema
                 cycle_state.creative_idea = CreativeIdea(
-                    title=creative_result.get('title', 'Generated Solution'),
-                    description=creative_result.get('description', ''),
-                    approach=creative_result.get('approach', ''),
-                    expected_outcome=creative_result.get('expected_outcome', ''),
-                    confidence_score=creative_result.get('confidence_score', 0.5),
-                    novelty_score=creative_result.get('novelty_score', 0.5),
-                    feasibility_score=creative_result.get('feasibility_score', 0.5),
-                    implementation_steps=creative_result.get('implementation_steps', []),
-                    required_resources=creative_result.get('required_resources', [])
+                    title=getattr(creative_result, 'content', 'Generated Solution')[:100],
+                    description=getattr(creative_result, 'content', ''),
+                    approach=getattr(creative_result, 'generation_method', 'creative_synthesis'),
+                    expected_outcome=f"Solution with creativity score {getattr(creative_result, 'creativity_score', 0.5):.2f}",
+                    confidence_score=getattr(creative_result, 'confidence_level', 0.5),
+                    novelty_score=getattr(creative_result, 'novelty_score', 0.5),
+                    feasibility_score=getattr(creative_result, 'feasibility_score', 0.5),
+                    implementation_steps=getattr(creative_result, 'source_concepts', []),
+                    required_resources=[]
                 )
             else:
                 # Fallback: Create simple plan based on goal
@@ -377,18 +378,19 @@ class AGICoreOrchestrator:
                 ethical_result = await self.ethical_governor.evaluate_plan(
                     asdict(cycle_state.creative_idea)
                 )
-                
+
+                # EthicalAnalysis is a dataclass - access attributes directly
                 cycle_state.ethical_evaluation = EthicalEvaluation(
-                    approved=ethical_result.get('approved', True),
-                    confidence=ethical_result.get('confidence', 0.8),
-                    risk_level=ethical_result.get('risk_level', 'low'),
-                    ethical_frameworks_used=ethical_result.get('frameworks_used', ['utilitarian']),
-                    concerns=ethical_result.get('concerns', []),
-                    recommendations=ethical_result.get('recommendations', []),
-                    bias_detected=ethical_result.get('bias_detected', False),
-                    safety_score=ethical_result.get('safety_score', 0.9),
-                    alignment_score=ethical_result.get('alignment_score', 0.9),
-                    explanation=ethical_result.get('explanation', 'Plan approved')
+                    approved=getattr(ethical_result, 'approval_status', True),
+                    confidence=getattr(ethical_result, 'confidence_level', 0.8),
+                    risk_level=getattr(ethical_result, 'risk_level', 'low').value if hasattr(getattr(ethical_result, 'risk_level', 'low'), 'value') else str(getattr(ethical_result, 'risk_level', 'low')),
+                    ethical_frameworks_used=list(getattr(ethical_result, 'framework_scores', {}).keys()) or ['utilitarian'],
+                    concerns=[rf.get('description', str(rf)) for rf in getattr(ethical_result, 'risk_factors', [])],
+                    recommendations=getattr(ethical_result, 'risk_mitigation', []),
+                    bias_detected=getattr(ethical_result, 'bias_detected', False),
+                    safety_score=getattr(ethical_result, 'overall_score', 0.9),
+                    alignment_score=getattr(ethical_result, 'overall_score', 0.9),
+                    explanation=f"Ethical score: {getattr(ethical_result, 'overall_score', 0.0):.3f}"
                 )
                 
                 # If not approved, modify or reject plan
@@ -454,17 +456,20 @@ class AGICoreOrchestrator:
                     }
                     
                     execution_result = await self.parallel_mind_engine.execute_plan(execution_context)
-                    
+
+                    # WorkflowResult is a dataclass - access attributes directly
+                    completed_tasks = [t for t in getattr(execution_result, 'tasks', []) if getattr(t, 'status', None) and str(getattr(t, 'status', '')).endswith('COMPLETED')]
+                    total_tasks = len(getattr(execution_result, 'tasks', []))
                     cycle_state.execution_result = ExecutionResult(
-                        success=execution_result.get('success', True),
-                        output=execution_result.get('output'),
-                        subtasks_completed=execution_result.get('subtasks_completed', 1),
-                        total_subtasks=execution_result.get('total_subtasks', 1),
-                        execution_time_ms=execution_result.get('execution_time_ms', 0.0),
-                        resource_usage=execution_result.get('resource_usage', {}),
-                        performance_metrics=execution_result.get('performance_metrics', {}),
-                        errors=execution_result.get('errors', []),
-                        warnings=execution_result.get('warnings', [])
+                        success=getattr(execution_result, 'success_rate', 0.0) > 0.0,
+                        output=getattr(execution_result, 'final_result', None),
+                        subtasks_completed=len(completed_tasks),
+                        total_subtasks=total_tasks or 1,
+                        execution_time_ms=getattr(execution_result, 'execution_time', 0.0) * 1000,
+                        resource_usage={'peak_memory': getattr(execution_result, 'peak_memory_usage', 0.0)},
+                        performance_metrics=getattr(execution_result, 'performance_metrics', {}),
+                        errors=[str(k) for k, v in getattr(execution_result, 'error_summary', {}).items() if v > 0],
+                        warnings=[]
                     )
                 else:
                     # Fallback: Execute through neural substrate
@@ -668,7 +673,16 @@ class AGICoreOrchestrator:
                 )
             
             # Store the experience
-            memory_id = await self.perfect_recall.store_experience(memory_entry)
+            memory_id = await self.perfect_recall.store_memory(
+                content=f"Cognitive cycle for: {cycle_state.goal}. "
+                        f"Approach: {cycle_state.creative_idea.approach if cycle_state.creative_idea else 'unknown'}. "
+                        f"Success: {cycle_state.execution_result.success if cycle_state.execution_result else False}",
+                content_type='episodic',
+                tags=cycle_state.goal.split()[:5] + ['cognitive_cycle'],
+                context=memory_entry.get('context', {}),
+                success_score=1.0 if (cycle_state.execution_result and cycle_state.execution_result.success) else 0.0,
+                metadata=memory_entry
+            )
             
             # Create final output
             # Extract the actual output from personalized_output
