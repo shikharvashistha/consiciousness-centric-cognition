@@ -85,6 +85,14 @@ python -m pytest tests/ -v
 docker-compose up --build
 ```
 
+## Website
+
+A single static page in `website/public`, deployed with `netlify.toml`. [This site is powered by Netlify](https://www.netlify.com/).
+
+## Contributing
+
+Issues and pull requests are welcome. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). This is a non-commercial project.
+
 ## License
 
-MIT
+The code is under the [MIT License](LICENSE). The files in `training_datasets/` are derived from third-party datasets and keep their original licenses.

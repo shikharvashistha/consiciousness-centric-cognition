@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consciousness-Centric Cognition</title>
+<meta name="description" content="An open source Python research framework that measures integrated information (Φ) in neural activity as part of a seven-step cognitive cycle.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%230b7a6f' stroke-width='3'/><path d='M16 2v28' stroke='%230b7a6f' stroke-width='3'/></svg>">
+<style>
+:root{--bg:#f7f9f8;--ink:#15201e;--soft:#53625f;--line:#cfd9d6;--accent:#0b7a6f;--code:#ebf0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1615;--ink:#e6eeec;--soft:#9aaba7;--line:#2b3936;--accent:#5fd0c1;--code:#18211f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif}
+.wrap{max-width:66rem;margin:auto;padding:0 1.5rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:-.02em;max-width:14ch}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem)}
+h3{margin:0;font-size:1.2rem}
+p{max-width:62ch;margin:.7rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding:1.4rem 0}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+header.wrap{padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+h1{margin-top:clamp(2rem,6vw,4.5rem)}
+.lead{font-size:1.25rem;color:var(--soft);max-width:48ch;margin:1.4rem 0 1.8rem}
+.go{display:inline-block;background:var(--accent);color:var(--bg);padding:.65rem 1.2rem;border-radius:.4rem;text-decoration:none;font-weight:600}
+.go:hover{filter:brightness(1.1)}
+section{border-top:1px solid var(--line)}
+section>.wrap{padding-top:clamp(2.5rem,6vw,4.5rem);padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+.cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem}
+.ring{position:sticky;top:max(1rem,calc(50vh - 14rem));align-self:start;width:100%;max-width:27rem;height:auto}
+.ring text{fill:var(--soft);font:500 14px system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:6px}
+.ring circle{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.ring .track{fill:none}
+.ring .link{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 5;opacity:0;transition:opacity .3s}
+.ring .on circle{fill:var(--accent);stroke:var(--accent)}
+.ring .on text{fill:var(--ink);font-weight:700}
+.ring .fed .link{opacity:1}
+.ring .phi{fill:var(--accent);font:italic 46px Georgia,serif}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{padding:1.5rem 0;min-height:9.5rem}
+.steps li+li{border-top:1px solid var(--line)}
+.steps p{color:var(--soft)}
+.steps code{overflow-wrap:anywhere}
+code,pre{font:.9rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--code);padding:1.1rem 1.2rem;border-radius:.4rem;overflow-x:auto;margin:1.2rem 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 4rem}
+.plain{padding-left:1.1rem;margin:1.2rem 0;max-width:62ch}
+.plain li{margin:.6rem 0}
+footer{border-top:1px solid var(--line);color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;padding-top:1.8rem;padding-bottom:2.2rem}
+@media (max-width:48rem){.cycle,.two{grid-template-columns:minmax(0,1fr);gap:1.5rem}.ring{position:static;max-width:20rem;margin:auto}.steps li{min-height:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring .link{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="#cycle">Cycle</a>
+    <a href="#start">Start</a>
+    <a href="#limits">Limits</a>
+    <a href="#community">Community</a>
+    <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition">GitHub</a>
+  </nav>
+  <h1>Consciousness-Centric Cognition</h1>
+  <p class="lead">An open source Python framework for research. It estimates integrated information, Φ, from neural activity and carries it through each round of a cognitive cycle.</p>
+  <a class="go" href="https://github.com/shikharvashistha/consiciousness-centric-cognition">View the code</a>
+</header>
+<main>
+<section id="cycle"><div class="wrap">
+  <h2>One goal, seven steps</h2>
+  <p>Every goal goes through the same cycle. Φ is measured in the second step, then passed along to the steps that plan and act, and stored with the result.</p>
+  <div class="cycle">
+    <svg class="ring" viewBox="0 0 420 420" role="img" aria-label="Seven steps in a ring: perceive, orient, decide, review, act, reflect, learn. Φ sits in the centre."></svg>
+    <ol class="steps">
+      <li><h3>Perceive</h3><p>The goal is encoded by a PyTorch neural substrate into activation patterns.</p><code>agi/core/neural_substrate.py</code></li>
+      <li data-phi><h3>Orient</h3><p>Φ, criticality, phenomenal richness and coherence are computed from those activations.</p><code>agi/core/consciousness_core.py</code></li>
+      <li data-phi><h3>Decide</h3><p>Related memories are recalled, and the creative engine drafts a plan.</p><code>agi/engines/creative_engine.py</code></li>
+      <li><h3>Review</h3><p>The plan is scored against several ethical frameworks and checked for bias and risk. A rejected plan is not executed.</p><code>agi/governance/ethical_governor.py</code></li>
+      <li data-phi><h3>Act</h3><p>An approved plan is split into subtasks, which run in parallel.</p><code>agi/engines/parallel_mind_engine.py</code></li>
+      <li><h3>Reflect</h3><p>The introspection engine reports on performance, quality and possible improvements.</p><code>agi/engines/code_introspection_engine.py</code></li>
+      <li data-phi><h3>Learn</h3><p>The whole experience, Φ included, is stored so that later goals can recall it.</p><code>agi/engines/perfect_recall_engine.py</code></li>
+    </ol>
+  </div>
+</div></section>
+<section id="start"><div class="wrap two">
+  <div>
+    <h2>Run it</h2>
+    <p>Python 3.11 is recommended. A GPU is optional.</p>
+<pre tabindex="0"><code>git clone https://github.com/shikharvashistha/consiciousness-centric-cognition
+cd consiciousness-centric-cognition
+pip install -r requirements.txt
+pip install -e .</code></pre>
+  </div>
+<pre tabindex="0"><code>import asyncio
+from agi import AGI
+
+async def main():
+    system = AGI()
+    result = await system.process_goal(
+        "Design an efficient caching system")
+    print(result["consciousness_level"])  # Φ
+    await system.shutdown()
+
+asyncio.run(main())</code></pre>
+</div></section>
+<section id="limits"><div class="wrap">
+  <h2>What it does not show</h2>
+  <ul class="plain">
+    <li>A Φ value here is not evidence that the system is conscious. It is a simplified approximation of integrated information theory.</li>
+    <li>Φ does not steer decisions yet. The planning and execution engines receive it, but do not use it.</li>
+    <li>There is no large language model inside. Some engines still rely on templates and heuristics.</li>
+    <li>The ethical review is a heuristic score, not moral reasoning.</li>
+    <li>In the recorded ARC Prize runs, both games ended with a score of 0.</li>
+  </ul>
+  <p>The <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/docs/CRITICAL_ANALYSIS_REPORT.md">critical analysis</a> lists the weak points in detail. They are good places to contribute.</p>
+</div></section>
+<section id="community"><div class="wrap">
+  <h2>Open to everyone</h2>
+  <p>This is a non-commercial project, and the code is under the <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/LICENSE">MIT License</a>. Questions, bug reports and ideas go to the <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/issues">issue tracker</a>, and code changes are welcome as pull requests.</p>
+  <p>Everyone taking part follows the <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</p>
+  <p>Read more: <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/docs/AGI_ARCHITECTURE.md">architecture</a>, <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/docs/AGI_PROJECT_STRUCTURE.md">project structure</a>, <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/docs/DEPLOYMENT_GUIDE.md">deployment</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+  <a href="https://github.com/shikharvashistha/consiciousness-centric-cognition/blob/main/LICENSE">MIT License</a>
+  <a href="https://www.netlify.com/">This site is powered by Netlify</a>
+</div></footer>
+<script>
+const steps = [...document.querySelectorAll('.steps li')], ring = document.querySelector('.ring');
+const at = (i, r) => [0, 1].map(k => 210 + r * Math[k ? 'sin' : 'cos'](i / 7 * 2 * Math.PI - Math.PI / 2));
+ring.innerHTML = '<circle class="track" cx="210" cy="210" r="150"/>' + steps.map((li, i) => {
+  const [x, y] = at(i, 150), [a, b] = at(i, 48), [c, d] = at(i, 134);
+  return `<g><path class="link" d="M${a} ${b}L${c} ${d}"/><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + (y < 210 ? -22 : 32)}">${li.querySelector('h3').textContent}</text></g>`;
+}).join('') + '<text class="phi" x="210" y="225">Φ</text>';
+const nodes = [...ring.querySelectorAll('g')];
+const show = n => nodes.forEach((g, i) => {
+  g.classList.toggle('on', i === n);
+  g.classList.toggle('fed', i === n && 'phi' in steps[i].dataset);
+});
+show(0);
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && show(steps.indexOf(e.target))), {rootMargin: '-45% 0px -54% 0px'});
+steps.forEach((li, i) => { io.observe(li); li.addEventListener('pointerenter', () => show(i)); });
+</script>
+</body>
+</html>

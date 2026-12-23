@@ -1,0 +1,5 @@
+# base keeps Netlify away from requirements.txt, so it does not install PyTorch to serve one page.
+[build]
+  base = "website"
+  publish = "public"
+  command = ""
